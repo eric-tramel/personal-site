@@ -24,7 +24,6 @@ const allPosts = await getCollection("blog", ({ data }) => import.meta.env.DEV |
   date={post.data.date}
   description={post.data.description}
   tags={post.data.tags}
-  author={post.data.author}
   readingTime={stats.minutes}
   slug={post.id}
 >

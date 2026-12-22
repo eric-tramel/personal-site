@@ -4,7 +4,7 @@ const work = (label: string, id: string) => ({ label, href: workUrl(id) });
 
 export const introduction = "I've spent nearly two decades working at the frontier of technology and applied science. I'm a builder and an explorer at heart, driven mostly by curiosity and the occasional question I can't quite leave alone. What fascinates me most is taking a wildly experimental idea and figuring out how to put it into practice.";
 
-// Keep the most recent role first. The blog byline and site summary use it too.
+// Keep the most recent role first for the site summary.
 export const positions = [
   {
     company: 'Arcee AI',

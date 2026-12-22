@@ -15,7 +15,7 @@ Run from the repo root:
 
 ## Bio
 
-Edit `src/data/bio.ts` for both `/about/` and `/about.md`. The first position supplies the current role for the blog byline and `/llms.txt`. The work links use publication IDs from `src/content/publications/`.
+Edit `src/data/bio.ts` for both `/about/` and `/about.md`. The first position supplies the current role for `/llms.txt`. The work links use publication IDs from `src/content/publications/`.
 
 Organization logos live in `public/assets/images/organizations/`. Sources include the sites of [Arcee AI](https://www.arcee.ai/icon.svg), [Unlearn](https://www.unlearn.ai/), [ENS](https://www.ens.psl.eu/sites/default/files/logo_ens-psl_noir-header_0.png), and [Mississippi State](https://cdn01.its.msstate.edu/i/logos/msstate/SQUARE_WEB_maroon.svg), the GitHub profiles of [NVIDIA](https://github.com/NVIDIA), [Gretel](https://github.com/gretelai), and [Owkin](https://github.com/owkin), and Wikimedia Commons for [Amazon Alexa](https://commons.wikimedia.org/wiki/File:Amazon_Alexa_Logo_2024.svg), [Inria](https://commons.wikimedia.org/wiki/File:Inr_logo_rouge.svg), and [Canon](https://commons.wikimedia.org/wiki/File:Canon_wordmark.svg).
 
