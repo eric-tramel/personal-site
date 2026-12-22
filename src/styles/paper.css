@@ -1,0 +1,11 @@
+:root {
+  --paper: #f5f2eb;
+  --graph-base: #f3ebdc;
+}
+
+.graph-paper {
+  background-color: var(--graph-base);
+  background-image: linear-gradient(#29426809 1px, transparent 1px),
+    linear-gradient(90deg, #29426809 1px, transparent 1px);
+  background-size: 16px 16px;
+}

@@ -131,8 +131,6 @@ class MarkerDrawer {
         this.refreshIcon.className = 'refresh-icon';
         this.refreshIcon.title = 'Clear drawing (start fresh)';
 
-        // Inline styles translated from the old site's SASS
-        // $sitebackground = #d9d5cd (nord5)
         this.refreshIcon.style.cssText = `
             position: fixed;
             bottom: 20px;
@@ -143,7 +141,7 @@ class MarkerDrawer {
             cursor: pointer;
             transition: all 0.3s ease;
             border-radius: 50%;
-            background: rgba(217, 213, 205, 0.9);
+            background: var(--graph-base);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -160,12 +158,10 @@ class MarkerDrawer {
         // Add hover/active effects via event listeners
         this.refreshIcon.addEventListener('mouseenter', () => {
             this.refreshIcon.style.transform = 'scale(1.1) rotate(45deg)';
-            this.refreshIcon.style.background = 'rgba(217, 213, 205, 1)';
             this.refreshIcon.style.boxShadow = '0 4px 12px rgba(26, 54, 93, 0.3)';
         });
         this.refreshIcon.addEventListener('mouseleave', () => {
             this.refreshIcon.style.transform = '';
-            this.refreshIcon.style.background = 'rgba(217, 213, 205, 0.9)';
             this.refreshIcon.style.boxShadow = '0 2px 8px rgba(26, 54, 93, 0.2)';
         });
         this.refreshIcon.addEventListener('mousedown', () => {
@@ -300,6 +296,24 @@ class MarkerDrawer {
         setTimeout(() => {
             const width = this.canvas.width;
             const height = this.canvas.height;
+
+            // Narrow screens have space beside the portrait, but not beside the text.
+            if (width < 640) {
+                const photo = document.querySelector('.home-photo').getBoundingClientRect();
+                const links = document.querySelector('.nav-home').getBoundingClientRect();
+                this.drawHandDrawnStar(width * 0.12, photo.top + 40, 1.2);
+                this.drawSmileyFace(width * 0.87, photo.top + 76);
+                if (photo.top > 145) {
+                    this.drawStickFigure(width * 0.79, photo.top * 0.4);
+                    this.drawHandDrawnStar(width * 0.23, photo.top * 0.5, 1.5);
+                }
+                if (height - links.bottom > 105) {
+                    const y = (height + links.bottom) / 2;
+                    this.drawStickFigure(width * 0.23, y);
+                    this.drawHandDrawnRocket(width * 0.86, y, 1.5);
+                }
+                return;
+            }
 
             // Left side doodles
             this.drawHandDrawnStar(width * 0.1, height * 0.3, 1.5);

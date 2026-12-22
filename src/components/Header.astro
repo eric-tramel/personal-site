@@ -16,7 +16,6 @@ import SocialLinks from './SocialLinks.astro';
   </p>
   <SocialLinks
     show={['twitter', 'linkedin', 'github', 'scholar', 'email', 'cv']}
-    class="home-social"
   />
 </header>
 
@@ -52,18 +51,5 @@ import SocialLinks from './SocialLinks.astro';
     color: #4c566a;
     margin-bottom: 1.5rem;
     font-weight: 300;
-  }
-
-  :global(.home-social) {
-    justify-content: center;
-  }
-
-  :global(.home-social a) {
-    color: #4c566a;
-    text-decoration: none;
-  }
-
-  :global(.home-social a:hover) {
-    color: #1a365d;
   }
 </style>

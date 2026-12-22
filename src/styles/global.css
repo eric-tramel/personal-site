@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./paper.css";
 @plugin "@tailwindcss/typography";
 
 /* ============================================================
@@ -8,17 +9,14 @@
   /* Page palette */
   --nord0: #2e3440;   /* Polar Night base -- body text */
   --nord3: #4c566a;   /* muted text, dates */
-  --nord5: #d9d5cd;   /* site background -- warm parchment, dimmed */
   --delta: #1a365d;   /* links, headings -- dark navy */
   --hover: #2c5282;   /* hover accent -- lighter navy */
 
   /* Code block surface */
-  --astro-code-color-background: #ccc8c0;
+  --astro-code-color-background: color-mix(in srgb, var(--paper) 94%, var(--nord0));
   --astro-code-color-text: #2e3440;
 
-  /* Syntax tokens -- WCAG AA (>=4.5:1) contrast against #ccc8c0 (L=0.58)
-     Darkened from originals while preserving hue. Ratios verified via
-     WCAG relative-luminance formula: L = 0.2126R + 0.7152G + 0.0722B */
+  /* Syntax colors retain at least the contrast ratios measured on the former #ccc8c0 surface. */
   --astro-code-token-keyword: #3d5676;               /* blue, 4.51:1 (was #5e81ac) */
   --astro-code-token-string: #3a5c41;                /* green, 4.52:1 (was #4d7a56) */
   --astro-code-token-string-expression: #3a5c41;     /* green, 4.52:1 (was #4d7a56) */
@@ -38,7 +36,7 @@ html {
 }
 
 body {
-  background-color: var(--nord5);
+  background-color: var(--paper);
   color: var(--nord0);
   font-family: "Literata", Georgia, serif;
   font-weight: 275;
@@ -116,7 +114,7 @@ ul, ol {
    Code Blocks -- light surface, one step darker than page
    ============================================================ */
 pre {
-  background-color: var(--astro-code-color-background, #ccc8c0) !important;
+  background-color: var(--astro-code-color-background) !important;
   border: 1px solid #c2beb6;
   border-radius: 6px;
   padding: 16px 20px;
@@ -158,7 +156,7 @@ pre > code {
   --tw-prose-links: var(--delta);
   --tw-prose-bold: #000;
   --tw-prose-code: #2e3440;
-  --tw-prose-pre-bg: #ccc8c0;
+  --tw-prose-pre-bg: var(--astro-code-color-background);
   --tw-prose-pre-code: #2e3440;
   color: var(--nord0);
   font-family: "Literata", Georgia, serif;
@@ -231,7 +229,7 @@ pre > code {
 
 /* Prose code blocks */
 .prose pre {
-  background-color: #ccc8c0 !important;
+  background-color: var(--astro-code-color-background) !important;
   border: 1px solid #c2beb6 !important;
   color: #2e3440 !important;
 }

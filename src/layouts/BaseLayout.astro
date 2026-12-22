@@ -55,14 +55,13 @@ const isHome = Astro.url.pathname === '/';
       crossorigin="anonymous"
     />
   </head>
-  <body class={isHome ? 'home-body' : ''}>
-    {!isHome && <Nav isHome={false} currentPath={Astro.url.pathname} />}
-    <div class="site-container" style={!isHome ? 'padding-top: 125px;' : ''}>
+  <body class={isHome ? 'home-body graph-paper' : ''}>
+    {!isHome && <Nav />}
+    <div class="site-container">
       <main>
         <slot />
       </main>
-      {isHome && <Nav isHome={true} currentPath={Astro.url.pathname} />}
-      {!isHome && <Footer />}
+      {isHome ? <Nav /> : <Footer />}
     </div>
   </body>
 </html>
@@ -79,4 +78,5 @@ const isHome = Astro.url.pathname === '/';
     width: 96%;
     margin: 0 auto;
   }
+  body:not(.home-body) .site-container { padding-top: 44px; }
 </style>
