@@ -1,13 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/eric-sketch.png';
 import SocialLinks from './SocialLinks.astro';
 ---
 
 <header class="home-header">
-  <a href="/about">
-    <img
-      src="/assets/images/profile.jpg"
-      alt="Eric W. Tramel"
+  <a href="/about/" aria-label="Eric W. Tramel, bio">
+    <Image
+      src={portrait}
+      alt="Eric W. Tramel in blue felt-tip ink"
       class="home-photo"
+      width={208}
+      densities={[1, 2, 3]}
+      loading="eager"
     />
   </a>
   <h1 class="home-name">Eric W. Tramel, Ph.D.</h1>
@@ -30,16 +35,13 @@ import SocialLinks from './SocialLinks.astro';
     display: block;
     width: fit-content;
     margin-inline: auto;
-    border-radius: 50%;
   }
 
   .home-photo {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    margin: 0 auto 1.5rem;
-    object-fit: cover;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    width: clamp(128px, min(42vw, 24svh), 208px);
+    height: auto;
+    margin: 0 auto 1rem;
+    mix-blend-mode: multiply;
   }
 
   .home-name {

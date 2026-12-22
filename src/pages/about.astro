@@ -1,101 +1,127 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BioNotebook from '../components/BioNotebook.astro';
+import { academicBio, currentRole, introduction, positions } from '../data/bio';
 ---
 
-<BaseLayout title="About">
-  <div class="about">
-    <h1>About</h1>
+<BaseLayout wide title="Bio · Eric W. Tramel" description={introduction}>
+  <article class="bio">
+    <header>
+      <div>
+        <h1>Bio</h1>
+        <p>{introduction}</p>
+      </div>
+      <div class="notebook"><BioNotebook /></div>
+    </header>
 
-    <h2>Academic Bio</h2>
-    <p>
-      I received my B.S. and Ph.D. degrees from Mississippi State University, both with distinctions, in 2007 and 2012, respectively. I conducted my dissertation work under the direction of Prof. James E. Fowler on the application of compressed sensing techniques to high-dimensional media, e.g. natural video, multiview image and video, light-field images, and hyperspectral imagery for geosciences. During my Ph.D. studies, I also worked as a research intern for Canon USA, Inc.'s research division in San Jose, CA, where my work lead to a patent for a novel lightfield acquisition system, for which I am listed as a co-inventor.
-    </p>
-    <p>
-      After finishing my graduate studies, in 2013 I started a postdoctoral research position at Ecole Normale Sup&eacute;rieure (ENS) in the SPHINX group of Prof. Florent Krzakala. During this fruitful post-doc, I focused my work mainly on the intersection of statistical physics and information problems, specifically, signal processing and machine learning. During my postdoc, I authored a number of works on this subject, including works presented at both ICML and NIPS, and edited a notable book on the same topic.
-    </p>
-    <p>
-      Following my academic work, I transitioned to industry roles focusing on applied machine learning and AI research. I've had the privilege of working across diverse organizations spanning technology companies, AI startups, and leading research institutions, contributing to advances in synthetic data generation, federated learning, clinical AI, and large language models.
-    </p>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Professional experience</h2>
+      <ol role="list">
+        {positions.map(position => (
+          <li>
+            <div class="logo">
+              <img src={'/assets/images/organizations/' + position.logo} alt="" width="64" height="64" />
+            </div>
+            <div class="role">
+              <h3>{position.company}</h3>
+              <p>{position.title}</p>
+            </div>
+            <div class="details">
+              <span class:list={['years', {current: position === currentRole}]}>{position.years}</span>
+              <span>{position.location}</span>
+            </div>
+            <p class="description">
+              {position.description.map(part => typeof part === 'string' ? part : <a href={part.href}>{part.label}</a>)}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-    <h2>Professional Experience</h2>
-    <div class="company-grid">
-      <div class="company-card">
-        <div class="company-name">NVIDIA</div>
-        <div class="job-title">Principal Research Scientist</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">Gretel.ai</div>
-        <div class="job-title">Staff Research Scientist</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">Unlearn.ai</div>
-        <div class="job-title">ML Lead</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">Amazon Alexa</div>
-        <div class="job-title">Applied Scientist II</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">Owkin</div>
-        <div class="job-title">Senior Research Scientist</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">ENS</div>
-        <div class="job-title">Postdoctoral Researcher</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">INRIA</div>
-        <div class="job-title">Postdoctoral Researcher</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">ESPCI</div>
-        <div class="job-title">Visiting Researcher</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">Canon</div>
-        <div class="job-title">Research Intern</div>
-      </div>
-      <div class="company-card">
-        <div class="company-name">MSU</div>
-        <div class="job-title">Ph.D. Student</div>
-      </div>
-    </div>
-  </div>
+    <section class="academic" aria-labelledby="academic">
+      <h2 id="academic">Academic background</h2>
+      <p>{academicBio.map(part => typeof part === 'string' ? part : <a href={part.href}>{part.label}</a>)}</p>
+    </section>
+  </article>
 </BaseLayout>
 
 <style>
-  .about {
-    max-width: 810px;
-    margin: 0 auto;
-  }
-
-  .company-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .company-card {
-    padding: 1rem 1.25rem;
-    border: 1px solid #c4bfb5;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .company-name {
-    font-family: "Roboto Condensed", sans-serif;
-    font-weight: 700;
-    font-size: 1.5rem;
+  .bio {
+    --serif: Georgia, 'Times New Roman', serif;
+    --rule: 1px solid #d6d2c9;
+    max-width: 1000px;
+    margin-inline: auto;
     color: var(--delta);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font: 400 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   }
-
-  .job-title {
-    font-size: 1.2rem;
-    color: var(--nord3);
-    margin-top: 0.25rem;
-    font-weight: 300;
+  .bio :is(h1,h2,h3,p,ol,li) { margin: 0; padding: 0; }
+  .bio :is(h1,h2,h3) {
+    font: 400 28px/1.12 var(--serif);
+    text-transform: none;
+    text-shadow: none;
+    transform: none;
+    letter-spacing: -.035em;
+  }
+  .bio p { color: #384557; line-height: 1.58; font-weight: 400; }
+  .bio a { color: #245586; text-underline-offset: .18em; text-decoration-color: #24558685; }
+  .bio a:is(:hover,:focus-visible) { color: #173b64; text-decoration-color: currentColor; }
+  .bio header {
+    display: grid;
+    grid-template-columns: 1fr 26%;
+    align-items: center;
+    gap: 5%;
+    margin-bottom: clamp(36px, 4.6vw, 56px);
+  }
+  .bio h1 { font-size: clamp(50px,5.6vw,76px); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 15px; }
+  .bio header p { color: var(--delta); font: 400 clamp(19px,1.8vw,23px)/1.46 var(--serif); letter-spacing: -.012em; text-wrap: pretty; }
+  .notebook { transform: rotate(-2deg); }
+  .bio h2 { font-size: clamp(29px,2.9vw,38px); margin-bottom: 17px; }
+  .bio ol { font: inherit; list-style: none; }
+  .bio li {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 12px clamp(18px,2.2vw,30px);
+    padding: 27px 0 30px;
+    border-top: var(--rule);
+  }
+  .logo { align-self: center; display: grid; place-items: center; }
+  .logo img { height: 54px; width: 54px; object-fit: contain; border-radius: 8px; }
+  .logo img:is([src$="gretel.png"], [src$="ens.png"]) { mix-blend-mode: multiply; }
+  .logo img:is([src$="alexa.svg"], [src$="msu.svg"], [src$="inria.svg"], [src$="canon.svg"]) { width: 100%; border-radius: 0; }
+  .logo img[src$="nvidia.png"] { width: 70px; height: 70px; margin-block: -6px; }
+  .bio h3 { font-size: clamp(26px,2.4vw,31px); }
+  .role p { margin-top: 5px; line-height: 1.35; color: var(--delta); font-weight: 550; }
+  .details { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 5px; color: var(--nord3); font-size: 14px; }
+  .years { color: var(--delta); font: 400 19px/1.35 var(--serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .current { position: relative; isolation: isolate; }
+  .current::before {
+    content: ''; position: absolute; inset: 29% -5px 5%; z-index: -1;
+    background: #f1c7557a;
+    clip-path: polygon(2% 12%, 95% 0, 100% 12%, 98% 88%, 66% 86%, 6% 99%, 0 85%);
+    transform: rotate(-1.5deg);
+  }
+  .description { grid-column: 2 / -1; max-width: 84ch; text-wrap: pretty; }
+  .academic { padding-top: 32px; border-top: var(--rule); }
+  .academic p { max-width: 80ch; }
+  @media (max-width: 840px) {
+    .bio li { grid-template-columns: 62px 1fr auto; }
+    .logo img { width: 49px; height: 49px; }
+    .logo img[src$="nvidia.png"] { width: 62px; height: 62px; }
+    .bio header { grid-template-columns: 1fr 23%; gap: 3%; }
+  }
+  @media (max-width: 680px) {
+    .bio { font-size: 15.5px; }
+    .bio header { display: block; position: relative; }
+    .bio h1 { margin-bottom: 22px; }
+    .bio h2 { font-size: clamp(24px, 8vw, 29px); }
+    .notebook { position: absolute; right: 0; top: -10px; width: 124px; }
+    .bio header p { font-size: 19px; }
+    .bio li { grid-template-columns: 1fr auto; gap: 9px 13px; padding: 23px 0 24px; }
+    .logo { grid-column: 2; grid-row: 1; width: 60px; }
+    .role { grid-column: 1; grid-row: 1; }
+    .role p { font-size: 15px; }
+    .details { grid-column: 1 / -1; align-items: baseline; justify-content: flex-start; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+    .years { font-size: 16px; }
+    .description { grid-column: 1 / -1; }
   }
 </style>

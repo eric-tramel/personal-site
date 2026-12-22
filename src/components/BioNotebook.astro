@@ -1,0 +1,46 @@
+---
+// A static sketch in the margin of the bio. The two pages show an RBM and a training curve.
+const visible = [[49, 85], [66, 82], [83, 80], [100, 78]];
+const hidden = [[55, 57], [72, 54], [89, 52]];
+---
+<svg viewBox="0 0 284 160" fill="none" stroke="#1a365d" stroke-linecap="round"
+  stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+  <defs>
+    <pattern id="squares" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+      <path d="M0 8V0H8" stroke-width=".7" opacity=".22"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-4 142 80)">
+    <path d="M21 50Q64 29 120 48Q165 21 221 36L238 132Q185 117 137 142Q99 126 39 146Z"
+      fill="#d2c5ad" stroke-width="2.3"/>
+    <path d="M22 43Q76 18 119 40Q164 14 222 30L236 124Q180 111 136 137Q89 119 37 139Z" fill="#fffdf4"/>
+    <path d="M32 118L21 37Q69 16 119 35Q171 9 218 25L234 119Q185 103 135 131Q86 113 36 134L32 117"
+      fill="#fffdf4" stroke-width="2.25"/>
+    <path d="M21 37Q69 16 119 35Q171 9 218 25L234 119Q185 103 135 131Q86 113 36 134Z"
+      fill="url(#squares)" stroke="none"/>
+    <path d="M119 36Q124 78 135 130M116 40L131 124M124 37L138 121M40 136Q83 120 121 129M143 130Q179 112 216 119"
+      stroke-width="1.3" opacity=".68"/>
+    <path d="M41 41L79 36M145 36L170 32" stroke="#efb62c" stroke-width="7" opacity=".51"/>
+    <path d="M38 42L70 37M78 36L92 34M145 37L168 33M174 32L194 30M47 101L102 93M48 107L68 104M77 103L112 97M50 113L88 108"
+      stroke-width="1.6"/>
+    {hidden.map(([x, y]) => visible.map(([a, b]) => (
+      <path d={`M${x} ${y} L${a} ${b}`} stroke-width="1.2" opacity=".8"/>
+    )))}
+    {[...visible, ...hidden].map(([x, y], i) => (
+      <circle cx={x} cy={y} r="4.3" fill={i < visible.length ? '#fffbec' : '#f5c65f'} stroke-width="1.8"/>
+    ))}
+    <path d="M147 49L155 97L212 89M144 55L147 47L152 54M206 86L213 89L207 94"/>
+    <path d="M153 53L157 59L158 56L161 66L165 64L167 73L171 71L174 76L180 75L183 79L186 76L190 80L195 78L198 80L207 79"
+      stroke="#b74723" stroke-width="2.4"/>
+    <path d="M159 104L195 99M200 99L205 98M63 147L102 140M79 150L89 148M154 142Q177 136 205 136" stroke-width="1.4" opacity=".55"/>
+    <path d="M106 125L109 149L115 142L122 147L118 127Z" stroke="#b74723" fill="#bc4827"/>
+  </g>
+  <g transform="rotate(19 250 77)">
+    <path d="M244 27Q245 19 255 25L256 116L250 133L244 116Z" fill="#fffbef" stroke-width="2.3"/>
+    <path d="M250 42L251 113" stroke-width="7" stroke="#efb62c" opacity=".75"/>
+    <path d="M245 32L255 32M244 39L255 39M248 41L249 113M244 116L248 113L252 116L255 114M248 127H252L250 132Z"
+      stroke-width="1.6" fill="#1a365d"/>
+    <path d="M247 28L252 28" stroke="#b74723" stroke-width="4"/>
+  </g>
+  <path d="M6 36L13 38M12 21L20 29M28 15L30 23M225 5L224 11M236 10L232 16" stroke="#b74723" stroke-width="2.4"/>
+</svg>

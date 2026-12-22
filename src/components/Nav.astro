@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/eric-sketch.png';
 import SocialLinks from './SocialLinks.astro';
 
 const section = Astro.url.pathname.split('/')[1];
@@ -16,7 +18,7 @@ const links = [
   <div class="nav-inner">
     {!home && (
       <a class="identity" href="/" aria-label="Eric W. Tramel, home">
-        <img src="/assets/images/profile.jpg" alt="" width="48" height="53" />
+        <Image src={portrait} alt="" width={64} densities={[1, 2, 3]} loading="eager" />
         Eric W. Tramel
       </a>
     )}
@@ -77,29 +79,12 @@ const links = [
     text-decoration: none;
   }
 
-  .site-nav .identity { gap: 17px; font: italic 25px/1.2 Georgia, serif; letter-spacing: -.045em; }
+  .site-nav .identity { gap: 10px; font: italic 25px/1.2 Georgia, serif; letter-spacing: -.045em; }
   .identity:hover { opacity: .68; }
   .identity img {
-    width: 48px;
-    height: 53px;
-    object-fit: cover;
-    box-sizing: border-box;
-    padding: 3px 3px 7px;
-    border-radius: 1px;
-    background: #fffef8;
-    transform: rotate(-5deg);
-    box-shadow: 0 1px 4px #32271733, 0 0 0 1px #352e2312;
-  }
-
-  .identity::after {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: 6px;
-    width: 31px;
-    height: 10px;
-    background: #dfc992ad;
-    transform: rotate(-11deg);
+    width: 64px;
+    height: auto;
+    mix-blend-mode: multiply;
   }
 
   .nav-links svg {
@@ -125,9 +110,7 @@ const links = [
     .nav-bar .nav-inner { width: 90%; flex-wrap: wrap; padding: 13px 0 5px; gap: 5px 0; }
     .nav-bar .nav-links { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0; padding-inline: 9px; }
     .nav-links svg { width: calc(100% + 23px); height: 36px; }
-    .site-nav .identity { gap: 10px; }
-    .identity img { width: 37px; height: 42px; }
-    .identity::after { left: 3px; height: 8px; width: 26px; }
+    .identity img { width: 48px; }
   }
 
   @container navigation (max-width: 365px) {

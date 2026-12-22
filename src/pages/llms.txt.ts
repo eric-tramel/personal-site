@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { workUrl } from '../components/archive/catalog';
+import { currentRole } from '../data/bio';
 
 const SITE = 'https://eric-tramel.github.io';
 
@@ -21,7 +22,7 @@ export const GET: APIRoute = async () => {
 
   const content = `# Eric W. Tramel
 
-> Personal site of Eric W. Tramel, Ph.D. — Principal Research Scientist at NVIDIA. Research in synthetic data generation, federated learning, and the intersection of statistical physics and machine learning.
+> Personal site of Eric W. Tramel, Ph.D. — ${currentRole.title} at ${currentRole.company}. Research in synthetic data generation, federated learning, and the intersection of statistical physics and machine learning.
 
 Eric's site includes a blog on ML engineering and agent tooling, a research archive of publications, talks, and patents, and a professional bio.
 
@@ -37,9 +38,9 @@ ${blogLines.join('\n')}
 
 - [Open Projects](${SITE}/projects/) lists GitHub repositories for agent tools, research software, machine learning, and experiments.
 
-## About
+## Bio
 
-- [About](${SITE}/about.md): Academic bio and professional experience
+- [Bio](${SITE}/about.md) covers professional experience and academic background.
 
 ## Optional
 

@@ -1,4 +1,6 @@
 ---
+import { currentRole } from '../data/bio';
+
 interface Props {
   authorKey: string;
 }
@@ -6,7 +8,7 @@ interface Props {
 const authors: Record<string, { name: string; bio: string; picture: string }> = {
   erictramel: {
     name: "Eric W. Tramel, Ph.D.",
-    bio: "Principal Research Scientist, NVIDIA",
+    bio: `${currentRole.title}, ${currentRole.company}`,
     picture: "/assets/images/profile.jpg",
   },
 };

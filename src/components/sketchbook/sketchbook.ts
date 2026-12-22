@@ -36,7 +36,8 @@ interface Slot {
 function margins() {
   const w = page.clientWidth;
   const h = page.clientHeight;
-  const top = document.querySelector('.home-photo')!.getBoundingClientRect().top + scrollY;
+  const portrait = document.querySelector('.home-photo')!.getBoundingClientRect();
+  const top = portrait.top + scrollY;
   const bottom = document.querySelector('.nav-home')!.getBoundingClientRect().bottom + scrollY;
   const range = document.createRange();
   const center = Math.max(...['.home-name', '.home-tagline', '.nav-links'].map(selector => {
@@ -56,8 +57,8 @@ function margins() {
   if (side < 125) {
     // Short screens can still fit two small drawings beside the portrait.
     const beside = top < 108;
-    const upper = beside ? Math.min(w * .5 - 86, 132) : Math.min(w * .36, top * .88, 150);
-    const x = beside ? (w - 128) / 4 : w * .24;
+    const upper = beside ? Math.min(portrait.left - 22, 132) : Math.min(w * .36, top * .88, 150);
+    const x = beside ? portrait.left / 2 : w * .24;
     const y = beside ? top + 38 : top * .46;
     place(rbmFirst ? 'rbm' : 'synthesis', x, y, upper);
     place(imaging, w - x, y * 1.19, upper * .96);
