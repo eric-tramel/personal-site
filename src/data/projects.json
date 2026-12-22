@@ -1,0 +1,204 @@
+{
+  "asOf": "2026-12-22",
+  "repositories": [
+    {
+      "repo": "eric-tramel/moraine",
+      "topic": "Agent tools",
+      "description": "Search coding sessions across Claude Code, Codex and other agents. Moraine indexes traces locally and makes past work available through MCP.",
+      "site": "https://moraine.sh/",
+      "docs": "https://moraine.sh/introduction.html",
+      "pypi": "moraine-cli",
+      "stats": {
+        "stars": 124,
+        "forks": 23,
+        "language": {
+          "name": "Rust",
+          "color": "#dea584"
+        },
+        "license": "Apache-2.0",
+        "release": "v0.7.8",
+        "updated": "2026-11-07"
+      }
+    },
+    {
+      "repo": "eric-tramel/slop-guard",
+      "topic": "Agent tools",
+      "description": "A prose linter that flags formulaic AI writing and suggests specific edits. Runs from the command line or as an MCP server.",
+      "site": "https://eric-tramel.github.io/slop-guard/",
+      "docs": "https://eric-tramel.github.io/slop-guard/docs/",
+      "pypi": "slop-guard",
+      "stats": {
+        "stars": 175,
+        "forks": 14,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "release": "v0.5.0",
+        "updated": "2026-07-09"
+      }
+    },
+    {
+      "repo": "eric-tramel/arx",
+      "topic": "Research tools",
+      "description": "Cache arXiv papers locally and search their full text, abstracts and references from the command line or through MCP.",
+      "docs": "https://github.com/eric-tramel/arx#install",
+      "docsLabel": "Install",
+      "stats": {
+        "stars": 7,
+        "forks": 0,
+        "language": {
+          "name": "Rust",
+          "color": "#dea584"
+        },
+        "license": "MIT",
+        "release": "v0.1.2",
+        "updated": "2026-07-03"
+      }
+    },
+    {
+      "repo": "eric-tramel/zoty",
+      "topic": "Research tools",
+      "description": "Connect agents to a local Zotero library to search papers, browse collections and add references by DOI or arXiv ID.",
+      "docs": "https://github.com/eric-tramel/zoty#installation",
+      "pypi": "zoty",
+      "docsLabel": "Setup",
+      "stats": {
+        "stars": 21,
+        "forks": 4,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "release": "v0.3.0",
+        "updated": "2026-05-16"
+      }
+    },
+    {
+      "repo": "eric-tramel/plait",
+      "topic": "Machine learning",
+      "description": "Build LLM inference pipelines with a PyTorch-style API. Plait traces dependencies and runs independent steps in parallel.",
+      "site": "https://eric-tramel.github.io/plait/",
+      "docs": "https://eric-tramel.github.io/plait/docs/getting-started/",
+      "pypi": "pyplait",
+      "stats": {
+        "stars": 8,
+        "forks": 0,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "Apache-2.0",
+        "release": "v2026.1.1",
+        "updated": "2026-01-21"
+      }
+    },
+    {
+      "repo": "eric-tramel/synthetic-pretraining-tracker",
+      "topic": "Research tools",
+      "description": "Track how much synthetic data goes into open-weight language models, with each estimate linked to the original report or model card.",
+      "site": "https://eric-tramel.github.io/synthetic-pretraining-tracker/",
+      "siteLabel": "Tracker",
+      "stats": {
+        "stars": 0,
+        "forks": 0,
+        "language": {
+          "name": "HTML",
+          "color": "#e34c26"
+        },
+        "license": "MIT",
+        "updated": "2026-07-20"
+      }
+    },
+    {
+      "repo": "NVIDIA-NeMo/DataDesigner",
+      "topic": "Machine learning",
+      "description": "Generate synthetic datasets from a seed or from scratch with NeMo Data Designer. Combine model outputs, samplers and validators in one workflow.",
+      "docs": "https://docs.nvidia.com/nemo/datadesigner/getting-started/welcome",
+      "pypi": "data-designer",
+      "stats": {
+        "stars": 2477,
+        "forks": 274,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "Apache-2.0",
+        "release": "v1.2.0",
+        "updated": "2026-12-18"
+      }
+    },
+    {
+      "repo": "eric-tramel/jlens-mood",
+      "topic": "Experiments",
+      "description": "MoodRing uses a Jacobian lens to track emotional cues in Qwen’s hidden states as it reads a story, token by token.",
+      "docs": "https://github.com/eric-tramel/jlens-mood#how-it-works",
+      "docsLabel": "How it works",
+      "stats": {
+        "stars": 14,
+        "forks": 1,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "updated": "2026-07-08"
+      }
+    },
+    {
+      "repo": "eric-tramel/moodmic",
+      "topic": "Experiments",
+      "description": "A live mood ring for voice. Watch Gemma’s response to speech change 25 times a second, without a transcript.",
+      "docs": "https://github.com/eric-tramel/moodmic#quickstart",
+      "docsLabel": "Quickstart",
+      "stats": {
+        "stars": 2,
+        "forks": 0,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "updated": "2026-07-14"
+      }
+    },
+    {
+      "repo": "eric-tramel/audiolens",
+      "topic": "Experiments",
+      "description": "Fit a Jacobian lens on text and speech to explore how Gemma processes spoken words and tone of voice.",
+      "site": "https://huggingface.co/eric-tramel/audiolens-gemma-4-E2B-it",
+      "siteLabel": "Hugging Face",
+      "docs": "https://github.com/eric-tramel/audiolens#fresh-clone-setup",
+      "docsLabel": "Setup",
+      "stats": {
+        "stars": 0,
+        "forks": 0,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "updated": "2026-07-13"
+      }
+    },
+    {
+      "repo": "eric-tramel/mechagnome",
+      "topic": "Experiments",
+      "description": "An agent that writes its own Python tools, tries them out and keeps them for future sessions. Run only in a disposable sandbox.",
+      "docs": "https://github.com/eric-tramel/mechagnome#in-action",
+      "docsLabel": "In action",
+      "stats": {
+        "stars": 1,
+        "forks": 0,
+        "language": {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        "license": "MIT",
+        "updated": "2026-08-02"
+      }
+    }
+  ]
+}

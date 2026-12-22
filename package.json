@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "projects:refresh": "node scripts/refresh-projects.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

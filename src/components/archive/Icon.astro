@@ -17,6 +17,12 @@ const paths = {
   copy: 'M9 9h12v12H9zM15 5V3H3v12h2',
   expand: 'M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6',
   check: 'M4 12l5 5L20 6',
+  star: 'm12 2 3 6.5 7 1-5.1 5 1.3 7L12 18l-6.3 3.5 1.2-7-5-5 7.1-1Z',
+  fork: 'M8.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm12 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM6 7.5v2a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 9.5v-2M12 12v4.5m2.5 2.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+  book: 'M12 6q-4-3-10-1v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14',
+  package: 'M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5m-10 5v10M7 4.5l10 5v4',
+  web: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z',
+  tag: 'M3 3h9l10 10-9 9L3 12V3Zm6 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
 };
 interface Props { name: keyof typeof paths; size?: number }
 const { name, size = 16 } = Astro.props;

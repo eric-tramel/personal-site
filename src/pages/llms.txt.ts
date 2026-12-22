@@ -33,6 +33,10 @@ ${blogLines.join('\n')}
 
 - [Research Archive](${SITE}/research/) covers talks, preprints, books, chapters, articles, patents, and conference papers by year, topic, and format.
 
+## Open Projects
+
+- [Open Projects](${SITE}/projects/) lists GitHub repositories for agent tools, research software, machine learning, and experiments.
+
 ## About
 
 - [About](${SITE}/about.md): Academic bio and professional experience

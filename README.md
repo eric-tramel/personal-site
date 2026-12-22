@@ -13,9 +13,15 @@ Run from the repo root:
 | `make preview-publish` | Dry-run the GitHub Pages sync |
 | `make publish` | Build and publish to the GitHub Pages deploy repo |
 
-## Project Card Artwork
+## Open Projects
 
-The `/projects` page uses hand-drawn project artwork generated with OpenAI's image API using `gpt-image-1.5`.
+The entries in `src/data/projects.json` appear in featured order at `/projects/`. Each `repo` is the public GitHub owner and repository name. Use `site` and `docs` for separate destinations and `pypi` for the published distribution name. Optional `siteLabel` and `docsLabel` fields override the default Website and Docs labels. The inline drawings live in `src/components/projects/ProjectSketch.astro`.
+
+Run `npm run projects:refresh` with an authenticated GitHub CLI to update stars, forks, language, license, release and the latest default-branch commit date. Commit the refreshed JSON with the site. The site builds from the snapshot and visitors make no API requests.
+
+## Original Project Card Artwork
+
+The previous project grid used illustrations generated with OpenAI's image API using `gpt-image-1.5`.
 
 Final site assets live in:
 
