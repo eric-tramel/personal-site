@@ -27,17 +27,17 @@ export const GET: APIRoute = async () => {
     const heading = `## ${pubtypeLabels[pt]}`;
     const entries = items.map((pub) => {
       const star = pub.data.star ? '\u2605 ' : '';
-      return `- ${star}${pub.data.authors}, "[${pub.data.title}](/publications/${pub.id}/)" ([md](/publications/${pub.id}.md)), *${pub.data.in}*, ${pub.data.year}.`;
+      return `- ${star}${pub.data.authors}, "[${pub.data.title}](/publications/${pub.id}/)" ([md](/publications/${pub.id}.md)), *${pub.data.in}*, ${pub.data.year}.${pub.data.contribution ? ` ${pub.data.contribution}.` : ""}`;
     });
 
     sections.push(`${heading}\n\n${entries.join('\n')}`);
   }
 
   const content = `---
-title: "Publications"
+title: "Research Archive"
 ---
 
-# Publications
+# Research Archive
 
 ${sections.join('\n\n')}
 `;

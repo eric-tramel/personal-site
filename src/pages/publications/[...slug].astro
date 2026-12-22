@@ -27,6 +27,8 @@ const links = [
   <article class="publication">
     <h1>{pub.data.title}</h1>
     <p class="authors">{pub.data.authors}</p>
+    <p><em>{pub.data.in}</em>, {pub.data.year}.</p>
+    {pub.data.contribution && <p>{pub.data.contribution}.</p>}
 
     {links.length > 0 && (
       <ul class="pub-links">

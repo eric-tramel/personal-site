@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import Work from './Work.astro';
+import Icon from './Icon.astro';
+import { topics, formats, work } from './catalog';
+import './archive.css';
+
+const works = (await getCollection('publications')).map(work)
+  .sort((a,b) => b.year - a.year || b.order - a.order || a.title.localeCompare(b.title));
+const years = [...new Set(works.map(p => p.year))].map(year => ({
+  year, items: works.filter(p => p.year === year),
+}));
+const title = 'Research Archive · Eric W. Tramel';
+const description = 'Explore papers, talks and patents by Eric W. Tramel by year, topic or format.';
+const canonical = new URL('/research/', Astro.site);
+const views = ['timeline','gallery','index'] as const;
+const filters = {topic: topics, format: formats};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <link rel="canonical" href={canonical}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={new URL('/assets/images/profile.jpg', Astro.site)}/>
+    <link rel="icon" href="/assets/images/favicon/favicon-32x32.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&display=swap"/>
+  </head>
+  <body data-view="timeline">
+    <header class="archive-header">
+      <Nav/>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Research Archive</h1>
+        <div class="switch" role="group" aria-label="Layout">
+          {views.map(view => (
+            <button type="button" data-mode={view} aria-pressed={view === 'timeline'} aria-label={view} title={view}>
+              <Icon name={view} /><span>{view}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="tools">
+        <div class="controls">
+          <label class="search">
+            <Icon name="search" size={19}/>
+            <input type="search" placeholder={`Search ${works.length} works`} aria-label="Search by title, author or venue" />
+            <kbd>/</kbd>
+          </label>
+          {Object.entries(filters).map(([key, options]) => (
+            <details class="filter" data-key={key} name="filter">
+              <summary>
+                {key === 'topic' ? <span class="dots" aria-hidden="true"><i/><i/><i/></span> : <Icon name="layers" size={17}/>}
+                <span class="label">{key === 'topic' ? 'All topics' : 'All formats'}</span>
+                <Icon name="down" size={14} />
+              </summary>
+              <div class="options">
+                {Object.entries({'': key === 'topic' ? 'All topics' : 'All formats', ...options}).filter(([value]) => !value || works.some(w => (key === "topic" ? w.topic : w.format) === value)).map(([value,label]) => (
+                  <button type="button" data-value={value} data-topic={key === 'topic' && value || undefined} aria-pressed={value === ''}>
+                    <span>{label}</span><Icon name="check" />
+                  </button>
+                ))}
+              </div>
+            </details>
+          ))}
+          <button type="button" class="sort" aria-label="Newest first"><Icon name="sort" size={17}/><span>Newest first</span></button>
+        </div>
+        <nav class="mobile-years" aria-label="Jump to year">
+          {years.map(({year}) => <button data-year={year}>{year}</button>)}
+        </nav>
+      </div>
+      <div class="layout">
+        <aside>
+          <div class="rail-title">Timeline</div>
+          <nav class="rail" aria-label="Jump to year">
+            {years.map(({year,items},index) => (
+              <button type="button" data-year={year} aria-current={index === 0 ? 'true' : undefined}>
+                <span>{year}</span>
+                <span class="ticks" aria-hidden="true">{items.map(p => <i data-topic={p.topic} data-for={'work-'+p.id}/>)}</span>
+              </button>
+            ))}
+          </nav>
+        </aside>
+        <div class="results">
+          <div class="empty" hidden>
+            <h2>No matching works</h2>
+            <button type="button" data-reset>Clear search and filters</button>
+          </div>
+          {years.map(({year, items}) => (
+            <section class="year" id={'year-'+year}>
+              <div class="year-label"><h2>{year}</h2><span>{items.length} {items.length === 1 ? 'work' : 'works'}</span></div>
+              <div class="collection">{items.map(item => <Work item={item}/>)}</div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <span role="status" class="sr-only">{works.length} works</span>
+    </main>
+    <div class="wrap">
+      <div class="end-links">
+        <a href="/assets/doc/ewt-cv.pdf">Curriculum vitae <Icon name="external" size={14}/></a>
+        <a href="#">Back to top ↑</a>
+      </div>
+      <Footer/>
+    </div>
+    <script>
+      import './archive';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { topics, formats, type Work } from './catalog';
+interface Props { item: Work }
+const {item: p} = Astro.props;
+const category = p.format === 'patent' && p.in.includes('Application') ? 'Patent application' : formats[p.format];
+const resources = [
+  { name: 'PDF', icon: 'pdf', href: p.linkpdf },
+  { name: 'Code', icon: 'code', href: p.linkcode },
+  { name: 'Slides', icon: 'slides', href: p.linkslides },
+  { name: 'Poster', icon: 'pdf', href: p.linkposter },
+  { name: 'Recording', icon: 'external', href: p.linktalk },
+] as const;
+const id = 'work-' + p.id;
+const video = p.youtube ? 'https://www.youtube-nocookie.com/embed/' + p.youtube : undefined;
+// Conference papers keep their research figure even when a talk is available.
+const recording = p.videoPoster && p.linktalk;
+const sourcePdf = p.linkpdf ?? p.linkslides;
+const pageUrl = p.imagePage && sourcePdf ? sourcePdf + '#page=' + p.imagePage : undefined;
+// Keep math-heavy captions on the full publication page.
+const caption = p.imageCaption?.includes('\\(') ? undefined : p.imageCaption;
+const searchText = [p.title, p.byline, p.in, p.year, p.month, p.contribution, topics[p.topic], category].join(' ');
+---
+<article class="work" data-topic={p.topic} data-format={p.format} data-search={searchText} id={id}>
+  <div class="description">
+    <div class="meta">
+      <span class="topic">{topics[p.topic]}</span>
+      <span class="category">{category}</span>
+      {p.month && <span class="month">{p.month.slice(0,3)} {p.year}</span>}
+    </div>
+    <h3><a href={p.url} data-open aria-haspopup="dialog">{p.title}</a></h3>
+    <div class="credits">
+      <span>{p.shortByline}</span>
+      {p.contribution && <span class="credit">{p.contribution}</span>}
+    </div>
+    <div class="venue">{p.link ? <a href={p.link}>{p.in}<Icon name="external" size={13} /></a> : p.in}</div>
+    <div class="actions">
+      {video && <button type="button" class="watch" data-play><Icon name="play" />Watch</button>}
+      <button type="button" data-open aria-haspopup="dialog">Details <Icon name="right" /></button>
+      {resources.filter(r => r.href && !(video && r.name === 'Recording')).slice(0,3).map(r =>
+        <a href={r.href}><Icon name={r.icon} />{r.name}</a>
+      )}
+    </div>
+  </div>
+  {recording && p.format === 'talk' ? (
+    <a class="cover recording" href={recording} aria-label={'Watch ' + p.title}>
+      <img src={p.videoPoster} loading="lazy" decoding="async" alt="" />
+      <span class="play"><Icon name="play" size={18}/><Icon name="external" size={13}/></span>
+    </a>
+  ) : p.image && (
+    <button type="button" class:list={['cover', video ? 'recording' : 'figure']}
+      data-open={video ? undefined : true} data-play={video ? true : undefined}
+      aria-haspopup="dialog" aria-label={(video ? 'Play ' : 'Preview ') + p.title}>
+      <img src={p.image} loading="lazy" decoding="async" alt="" />
+      {video ? <span class="play"><Icon name="play" size={20}/></span> :
+        <span class="enlarge"><Icon name="expand" /></span>}
+    </button>
+  )}
+  <button type="button" data-open class="index-open" aria-label={'Details for ' + p.title}><Icon name="right" size={20}/></button>
+  <dialog aria-labelledby={id+'-title'}>
+    <div class="dialog-top">
+      <span class="topic">{topics[p.topic]}</span>
+      <span class="category">{category} · {p.year}</span>
+      <button type="button" data-close aria-label="Close details"><Icon name="close" size={21}/></button>
+    </div>
+    <div class="reading">
+      <h2 id={id+'-title'}>{p.title}</h2>
+      <p class="authors">{p.byline}</p>
+      {p.contribution && <p>{p.contribution}</p>}
+      <div class="venue">{p.link ? <a href={p.link}>{p.in}<Icon name="external" size={13} /></a> : p.in}</div>
+      <div class="actions">
+        {resources.filter(r => r.href).map(r => <a href={r.href}><Icon name={r.icon}/>{r.name}</a>)}
+        <a href={p.url}>Full entry <Icon name="right"/></a>
+      </div>
+      {video ? (
+        <div class="player" data-video={video}>
+          <button type="button" data-play aria-label="Play video">
+            <img loading="lazy" alt="" src={p.image} />
+            <span class="play"><Icon name="play" size={24}/> Play video</span>
+          </button>
+        </div>
+      ) : p.image && (
+        <figure class="plate">
+          <a href={p.image} aria-label={'Full-size image for ' + p.title}>
+            <img loading="lazy" src={p.image} alt={caption ? '' : 'Figure or cover for ' + p.title}/>
+          </a>
+          {caption && <figcaption>
+            {caption}
+            {pageUrl && <a href={pageUrl}>PDF p. {p.imagePage} <Icon name="external" size={12}/></a>}
+          </figcaption>}
+        </figure>
+      )}
+      {recording && (
+        <a class="recording-link" href={recording}>
+          <img loading="lazy" alt="" src={p.videoPoster}/>
+          <Icon name="play" size={17}/> Watch recording <Icon name="external" size={14}/>
+        </a>
+      )}
+      {p.abstract && <section><h4>Abstract</h4><p>{p.abstract.replace(/<br\s*\/?>/gi,'\n\n')}</p></section>}
+      {p.bibtex && (
+        <details class="citation">
+          <summary>BibTeX <Icon name="down"/></summary>
+          <button type="button" data-copy><Icon name="copy"/><span aria-live="polite">Copy citation</span></button>
+          <pre><code>{p.bibtex.trim()}</code></pre>
+        </details>
+      )}
+    </div>
+  </dialog>
+</article>

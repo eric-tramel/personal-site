@@ -22,15 +22,15 @@ export const GET: APIRoute = async () => {
 
 > Personal site of Eric W. Tramel, Ph.D. — Principal Research Scientist at NVIDIA. Research in synthetic data generation, federated learning, and the intersection of statistical physics and machine learning.
 
-Eric's site includes a blog on ML engineering and agent tooling, a full academic publication list, and a professional bio.
+Eric's site includes a blog on ML engineering and agent tooling, a research archive of publications, talks, and patents, and a professional bio.
 
 ## Blog
 
 ${blogLines.join('\n')}
 
-## Publications
+## Research
 
-- [All Publications](${SITE}/publications/index.md): Complete bibliography grouped by type (talks, preprints, books, chapters, articles, patents, conference papers)
+- [Research Archive](${SITE}/research/index.md) covers talks, preprints, books, chapters, articles, patents, and conference papers grouped by type.
 
 ## About
 

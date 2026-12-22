@@ -1,12 +1,19 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import { publicationAliases } from '../../publicationAliases.js';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const pubs = await getCollection("publications");
-  return pubs.map((pub) => ({
+  const paths = pubs.map((pub) => ({
     params: { slug: pub.id },
     props: { pub },
   }));
+  for (const [slug, id] of Object.entries(publicationAliases)) {
+    const pub = pubs.find(entry => entry.id === id);
+    if (!pub) throw new Error(`Missing publication for ${slug}: ${id}`);
+    paths.push({ params: { slug }, props: { pub } });
+  }
+  return paths;
 };
 
 export const GET: APIRoute = ({ props }) => {
@@ -29,9 +36,13 @@ export const GET: APIRoute = ({ props }) => {
     `in: "${d.in}"`,
   ];
 
+  if (d.topic) fmLines.push(`topic: ${d.topic}`);
+  if (d.contribution) fmLines.push(`contribution: ${JSON.stringify(d.contribution)}`);
   if (d.star) fmLines.push(`star: ${d.star}`);
   if (d.image) fmLines.push(`image: ${d.image}`);
-  if (d.imageCaption) fmLines.push(`imageCaption: "${d.imageCaption}"`);
+  if (d.imageCaption) fmLines.push(`imageCaption: ${JSON.stringify(d.imageCaption)}`);
+  if (d.imagePage) fmLines.push(`imagePage: ${d.imagePage}`);
+  if (d.videoPoster) fmLines.push(`videoPoster: ${d.videoPoster}`);
   if (d.abstract) fmLines.push(yamlBlock('abstract', d.abstract));
   if (d.bibtex) fmLines.push(yamlBlock('bibtex', d.bibtex));
   if (d.link) fmLines.push(`link: ${d.link}`);

@@ -1,11 +1,15 @@
 ---
 title: "Synthetic Data Powering Pretraining"
 pubtype: talk
+topic: ai-llms
 year: 2026
+image: /assets/images/publications/berkeley.webp
+imagePage: 29
+imageCaption: The falling cost of synthetic tokens, from the Berkeley guest lecture.
 authors: Eric W. Tramel
 in: "UC Berkeley EE 194/290: Scalable AI (Berkeley, USA)"
 star: true
-link: "http://scalable-ai.eecs.berkeley.edu/"
+link: https://scalable-ai.eecs.berkeley.edu/S2026/
 linkslides: "/assets/doc/synthetic-data-powering-pretraining-berkeley-2026.pdf"
 abstract: >-
   Invited lecture for UC Berkeley EE 194/290 on how synthetic data is reshaping
