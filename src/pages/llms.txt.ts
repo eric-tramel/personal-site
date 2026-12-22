@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { workUrl } from '../components/archive/catalog';
 
 const SITE = 'https://eric-tramel.github.io';
 
@@ -15,7 +16,7 @@ export const GET: APIRoute = async () => {
   );
 
   const pubLines = pubs.map((pub) =>
-    `- [${pub.data.title}](${SITE}/publications/${pub.id}.md): ${pub.data.authors}, *${pub.data.in}*, ${pub.data.year}.`
+    `- [${pub.data.title}](${SITE}${workUrl(pub.id)}): ${pub.data.authors}, *${pub.data.in}*, ${pub.data.year}.`
   );
 
   const content = `# Eric W. Tramel
@@ -30,7 +31,7 @@ ${blogLines.join('\n')}
 
 ## Research
 
-- [Research Archive](${SITE}/research/index.md) covers talks, preprints, books, chapters, articles, patents, and conference papers grouped by type.
+- [Research Archive](${SITE}/research/) covers talks, preprints, books, chapters, articles, patents, and conference papers by year, topic, and format.
 
 ## About
 

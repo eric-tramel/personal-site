@@ -171,16 +171,34 @@ document.addEventListener('keydown', e => {
   }
 });
 
+const dialogs = new Map<string, HTMLDialogElement>();
+
+function syncDialog() {
+  url.search = location.search;
+  const id = params.get('work');
+  const next = id ? dialogs.get(id) : undefined;
+  const current = document.querySelector<HTMLDialogElement>('dialog[open]');
+  if (current && current !== next) current.close();
+  if (next && !next.open) {
+    next.showModal();
+    next.scrollTop = 0;
+  } else if (id && !next) {
+    save('work','');
+  }
+}
+
 all('.work').forEach(work => {
+  const id = work.id.slice('work-'.length);
   const dialog = one<HTMLDialogElement>('dialog',work);
+  dialogs.set(id, dialog);
   const show = () => {
-    if (!dialog.open) {
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    }
+    if (dialog.open) return;
+    params.set('work', id);
+    history.pushState({ archiveDialog: true }, '', url);
+    syncDialog();
   };
   all('[data-open]',work).forEach(trigger => trigger.onclick = event => {
-    // Preserve modified clicks on title links for opening the full entry in a new tab.
+    // Modified clicks open the same dialog in another tab.
     if (trigger instanceof HTMLAnchorElement) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -193,6 +211,11 @@ all('.work').forEach(work => {
     dialog.querySelector('iframe')?.remove();
     const poster = dialog.querySelector<HTMLElement>('.player button');
     if (poster) poster.hidden = false;
+    if (params.get('work') === id && !dialog.open) {
+      // A link from outside the archive has no in-page history to return to.
+      if (history.state?.archiveDialog) history.back();
+      else save('work','');
+    }
   };
   all('[data-play]',work).forEach(button => button.onclick = () => {
     show();
@@ -223,3 +246,8 @@ all('.work').forEach(work => {
     setTimeout(() => status.textContent = 'Copy citation',2200);
   };
 });
+
+window.addEventListener('popstate', syncDialog);
+const linkedId = params.get('work');
+if (linkedId) dialogs.get(linkedId)?.closest('.work')?.scrollIntoView({block: 'center'});
+syncDialog();

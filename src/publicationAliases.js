@@ -1,4 +1,4 @@
-// Old duplicates still have incoming links to both their HTML and Markdown pages.
+// Old duplicates still have incoming links to their original publication URLs.
 export const publicationAliases = {
   'swept-approximate-message-passing-for-sparse-estim-04': 'mtk2015',
   'intensity-only-optical-compressive-imaging-using-a-07': 'rtg2016',

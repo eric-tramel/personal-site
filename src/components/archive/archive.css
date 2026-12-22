@@ -95,7 +95,7 @@ kbd { border: 1px solid var(--hair); font: 12px/20px var(--mono); text-align: ce
 .mobile-years { display: none; }
 .layout { display: grid; grid-template-columns: clamp(126px, 14vw, 164px) minmax(0,1fr); gap: clamp(30px, 4.5vw, 64px); padding-top: 24px; }
 aside { position: sticky; top: calc(var(--top) + 22px); align-self: start; }
-.rail-title, .category, .month, .year-label span, h4 {
+.rail-title, .category, .month, .year-label span, .reading .abstract h3, .reading .entry-notes :is(h2,h3) {
   text-transform: uppercase; font: 500 12px/1.3 "Roboto Condensed", sans-serif; letter-spacing: .09em; color: var(--soft);
 }
 .rail-title { height: 44px; display: flex; align-items: center; letter-spacing: .14em; }
@@ -134,8 +134,8 @@ aside { position: sticky; top: calc(var(--top) + 22px); align-self: start; }
 .topic::before { width: 7px; height: 7px; }
 .month { display: inline-flex; gap: 12px; align-items: center; }
 .month::before { content: ''; width: 3px; height: 3px; background: #86909b; border-radius: 50%; }
-h3 { font: normal clamp(24px, 2.18vw, 31px)/1.16 var(--serif); letter-spacing: -.032em; margin: 13px 0; }
-h3 a { display: block; text-wrap: pretty; }
+.description h3 { font: normal clamp(24px, 2.18vw, 31px)/1.16 var(--serif); letter-spacing: -.032em; margin: 13px 0; }
+.description h3 a { display: block; text-wrap: pretty; }
 .credits, .venue { color: var(--soft); font-size: 14px; line-height: 1.5; }
 .credit::before { content: ' · '; }
 .venue { margin-top: 3px; }
@@ -145,6 +145,7 @@ h3 a { display: block; text-wrap: pretty; }
 .actions > * { gap: 6px; min-height: 30px; }
 .actions [data-open], .actions .watch { color: var(--blue); }
 .actions > *:hover { text-decoration: underline; text-underline-offset: 3px; }
+.media { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .cover { width: 100%; position: relative; border-radius: 9px; background: white; overflow: hidden; aspect-ratio: 640/420; }
 .cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #14283e16; }
 .cover img { display: block; height: 100%; width: 100%; object-fit: cover; transition: transform .4s; }
@@ -177,7 +178,7 @@ a.cover.recording { aspect-ratio: 3/2; }
 [data-view="index"] .description { display: grid; grid-template-columns: 155px minmax(0,1fr); gap: 5px 22px; }
 [data-view="index"] .meta { grid-row: 1/3; flex-direction: column; align-items: start; gap: 8px; }
 [data-view="index"] h3 { margin: 0; font: 500 18px/1.32 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; letter-spacing: -.015em; }
-[data-view="index"] .work :is(.month,.cover,.credits), [data-view="index"] .description .actions { display: none; }
+[data-view="index"] .work :is(.month,.media,.credits), [data-view="index"] .description .actions { display: none; }
 [data-view="index"] .index-open { display: block; }
 [data-view="index"] .description .venue { margin: 0; font-size: 13px; }
 [data-view="index"] .topic { background: none; padding: 0; }
@@ -189,20 +190,34 @@ dialog::backdrop { background: #0d1d326b; backdrop-filter: blur(5px); }
 .dialog-top button { margin-left: auto; width: 32px; height: 32px; text-align: center; border-radius: 50%; }
 .dialog-top button:hover { background: #eaece8; }
 .reading { padding: 26px 32px 35px; }
-.reading h2 { font: 400 clamp(25px,3vw,35px)/1.14 var(--serif); letter-spacing: -.032em; margin-bottom: 16px; }
-.reading p { line-height: 1.6; white-space: pre-line; }
+.reading > h2 { font: 400 clamp(25px,3vw,35px)/1.14 var(--serif); letter-spacing: -.032em; margin-bottom: 16px; }
+.reading p { line-height: 1.6; }
 .reading .authors { font-size: 15px; }
-.plate { margin: 20px 0 0; }
+.reading figure { margin: 20px 0 0; scroll-margin-top: 80px; }
 .plate > a { display: block; cursor: zoom-in; background: white; border-radius: 6px; padding: 12px; }
 .plate img { display: block; width: 100%; object-fit: contain; max-height: 58dvh; }
-.plate figcaption { margin-top: 9px; color: var(--soft); font-size: 14px; }
+.reading figcaption { margin-top: 9px; color: var(--soft); font-size: 14px; line-height: 1.55; }
+.reading math { white-space: normal; }
 .plate figcaption a { margin-left: 6px; white-space: nowrap; color: var(--blue); }
 .plate figcaption a:hover { text-decoration: underline; }
-.recording-link { gap: 9px; margin-top: 20px; font-size: 14px; }
-.recording-link img { width: min(30%, 156px); margin-right: 6px; border-radius: 5px; }
-.reading section, .citation { margin-top: 24px; }
-.reading section p { font: 17px/1.6 var(--serif); }
-.reading h4 { margin: 0 0 9px; }
+.recording-link { gap: 12px; padding: 8px; background: white; border: 1px solid #14283e16; border-radius: 9px; font-size: 13px; font-weight: 550; }
+.recording-link img { width: min(46%, 240px); border-radius: 4px; }
+.recording-link svg { vertical-align: -2px; }
+.recording-link:hover { border-color: var(--blue); }
+.reading .recording-link { gap: 5%; margin-top: 16px; font-size: 15px; }
+.media .recording-link { justify-content: space-between; font-size: 12px; }
+@media (max-width: 900px) {
+  .media .recording-link { gap: 7px; }
+  .media .recording-link svg:last-child { display: none; }
+}
+.abstract, .entry-notes, .citation { margin-top: 24px; }
+.abstract, .entry-notes { font: 17px/1.6 var(--serif); overflow-wrap: anywhere; }
+.reading .abstract h3, .reading .entry-notes :is(h2,h3) { margin: 22px 0 9px; }
+.entry-notes p + p { margin-top: 14px; }
+.entry-notes ul { padding-left: 22px; margin: 0; }
+.entry-notes li + li { margin-top: 7px; }
+.entry-notes a { color: var(--blue); text-decoration: underline; }
+.entry-notes img { max-width: 100%; }
 .citation { border-top: 1px solid var(--hair); }
 .citation summary, .citation button { display: flex; align-items: center; gap: 6px; }
 .citation summary { padding: 16px 0 8px; }
@@ -241,7 +256,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.55 var(--mono
   .heading { padding: 34px 0 26px; }
   .switch button { font-size: 12px; padding-inline: 10px; }
   .work { gap: 16px; padding-block: 25px; }
-  h3 { font-size: 22px; }
+  .description h3 { font-size: 22px; }
   .year-label h2 { font-size: 30px; }
   .actions { gap: 10px; margin-top: 9px; }
   .month { display: none; }
@@ -277,7 +292,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.55 var(--mono
   .meta { gap: 9px; }
   .month { display: inline-flex; }
   .actions { margin-top: 13px; gap: 16px; }
-  h3 { font-size: 25px; }
+  .description h3 { font-size: 25px; }
   [data-view="index"] .work { display: grid; }
   [data-view="index"] .description { display: block; }
   [data-view="index"] .meta { flex-direction: row; align-items: center; }

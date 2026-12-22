@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; poster: string; title: string }
+const { href, poster, title } = Astro.props;
+---
+<a class="recording-link" href={href} aria-label={'Watch recording of ' + title}>
+  <img loading="lazy" decoding="async" alt="" src={poster}/>
+  <span><Icon name="play" size={15}/> Watch recording <Icon name="external" size={13}/></span>
+</a>

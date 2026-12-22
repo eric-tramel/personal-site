@@ -23,7 +23,9 @@ export const formats = {
 
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-export function work({ id, data }: CollectionEntry<'publications'>) {
+export const workUrl = (id: string) => '/research/?work=' + encodeURIComponent(id);
+
+export function work({ id, data, rendered }: CollectionEntry<'publications'>) {
   const rawMonth = data.bibtex?.match(/\bmonth\s*=\s*[{"]?([a-z]+)/i)?.[1];
   const month = rawMonth ? months.find(m => m.toLowerCase().startsWith(rawMonth.toLowerCase())) ?? '' : '';
   const topic = data.topic ?? 'other';
@@ -35,7 +37,10 @@ export function work({ id, data }: CollectionEntry<'publications'>) {
     ...data, id, topic, format, byline, youtube,
     month, order: months.indexOf(month),
     shortByline: people.length > 5 ? people.slice(0, 4).join(', ') + ', et al.' : byline,
-    url: '/publications/' + id + '/',
+    url: workUrl(id),
+    // Astro renders each Markdown document independently. Scope its heading IDs
+    // so repeated headings like "Summary" can share the same archive page.
+    body: rendered?.html.replace(/(<h[1-6] id="|href="#)/g, '$1work-' + id + '-'),
   };
 }
 

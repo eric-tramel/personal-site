@@ -1,0 +1,18 @@
+---
+import katex from 'katex';
+
+interface Props { text: string }
+// Unlike the Markdown body, the abstract and caption are plain frontmatter.
+// Only the math renderer produces HTML. Other text stays escaped by Astro.
+const parts = Astro.props.text.split(/(\\\([\s\S]*?\\\)|<br\s*\/?>|<b>[\s\S]*?<\/b>|<i>[\s\S]*?<\/i>)/gi);
+---
+{parts.map(part => {
+  if (part.startsWith('\\(')) {
+    const math = katex.renderToString(part.slice(2, -2), { output: 'mathml', strict: 'ignore' });
+    return <Fragment set:html={math}/>;
+  }
+  if (/^<br/i.test(part)) return <><br/><br/></>;
+  if (/^<b>/i.test(part)) return <strong>{part.slice(3,-4)}</strong>;
+  if (/^<i>/i.test(part)) return <em>{part.slice(3,-4)}</em>;
+  return part;
+})}
