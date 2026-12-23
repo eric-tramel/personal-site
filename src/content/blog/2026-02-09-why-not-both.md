@@ -1,6 +1,9 @@
 ---
 title: "Why Not Both?"
 date: 2026-02-09
+topic: Agents
+summary: What happened when I asked Claude Code to bring in Codex for a second opinion on my code.
+sketch: dialogue
 tags:
   - mcp
   - agents

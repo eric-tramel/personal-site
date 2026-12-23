@@ -1,6 +1,9 @@
 ---
 title: "Building SPAMS"
 date: 2014-04-07
+topic: Software
+summary: Getting a sparse modeling library to compile for MATLAB.
+sketch: sensing
 tags:
   - build
   - software

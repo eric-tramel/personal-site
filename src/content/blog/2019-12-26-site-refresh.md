@@ -1,6 +1,9 @@
 ---
 title: "Site Refresh, 2019"
 date: 2019-12-26
+topic: Software
+summary: Revisiting the typography, math, and code on this site after a few years away.
+sketch: coffee
 tags:
   - site
 author: erictramel

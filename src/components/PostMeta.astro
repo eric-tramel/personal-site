@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import readingTime from 'reading-time';
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { topic, date } = post.data;
+const formatted = date.toLocaleDateString('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const minutes = Math.ceil(readingTime(post.body ?? '').minutes);
+---
+
+<div class="meta">
+  <span class="topic">{topic}</span>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatted}</time>
+  <span>{minutes} min read</span>
+</div>

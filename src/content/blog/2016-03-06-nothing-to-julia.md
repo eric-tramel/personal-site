@@ -1,6 +1,9 @@
 ---
 title: "Nothing to Julia in Minutes"
 date: 2016-04-06
+topic: Software
+summary: Setting up Julia on a Mac, from a clean install to a working Jupyter notebook.
+sketch: robot
 tags:
   - build
   - software
@@ -10,8 +13,6 @@ tags:
 author: erictramel
 description: Starting up with Julia for the first time.
 ---
-
-# Nothing to Julia in Minutes
 
 ## OS X Command Line Tools
 The first step before doing anything else will be to make sure that we have our OS X basic command-lined dev tools. You probably won't use these tools far into the future, but having these will allow us to bootstrap into the software we want later.

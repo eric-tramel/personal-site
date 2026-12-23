@@ -13,6 +13,10 @@ Run from the repo root:
 | `make preview-publish` | Dry-run the GitHub Pages sync |
 | `make publish` | Build and publish to the GitHub Pages deploy repo |
 
+## Blog
+
+Add posts in `src/content/blog/`. The newest post gets the large illustration on `/blog/`. Each post can set a `topic` for filtering, a short `summary` for the index, and a `sketch` for the index and article. These default to Notes, the post description, and a paper plane. Pick a drawing from `src/components/sketchbook/doodles.ts` or use `editing`, `dialogue`, or `files` from `src/components/BlogSketch.astro`. The layout prints the title from frontmatter, so the body can start with the opening paragraph or a second-level heading.
+
 ## Bio
 
 Edit `src/data/bio.ts` for both `/about/` and `/about.md`. The first position supplies the current role for `/llms.txt`. The work links use publication IDs from `src/content/publications/`.

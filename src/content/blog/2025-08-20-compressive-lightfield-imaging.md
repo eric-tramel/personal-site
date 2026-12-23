@@ -1,16 +1,15 @@
 ---
 title: Compressive Lightfield Imaging
 date: 2025-08-20
+topic: Imaging
+summary: The most fun two weeks of my Canon internship started with a question. Could we change the focus of a photograph after taking it?
+sketch: lightfield
 tags: [imaging, patents, computational-photography]
 author: erictramel
 description: This patent resulted from the most fun two weeks of work I had during my summer internship at Canon. I had joined principally to work on optimization 
 ---
 
-# Compressive Lightfield Imaging
-
-      Patent
-
-      [Systems and methods for compressive light sensing using multiple spatial light modulators](https://patents.google.com/patent/US9160900B2/en).
+*Patent · [Systems and methods for compressive light sensing using multiple spatial light modulators](https://patents.google.com/patent/US9160900B2/en).*
 
 **Abstract.** Systems and methods for capturing light field information including spatial and angular information using an image pickup device that includes an image sensor and at least one spatial light modulator (SLM) take multiple captures of a scene using the at least one SLM to obtain coded projections of a light field of the scene, wherein each capture is taken using at least one pattern on the at least one SLM, and recover light field data using a reconstruction process on the obtained coded projections of the light field.
 

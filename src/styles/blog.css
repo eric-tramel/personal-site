@@ -1,0 +1,75 @@
+.blog {
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --ink: #1b375b;
+  --muted: #526075;
+  --line: #d2cec4;
+  --accent: #ab4124;
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.blog :is(h1,h2,h3,h4,p,ul,ol,li,figure) { padding: 0; margin: 0; font: inherit; color: inherit; }
+.blog :is(h1,h2,h3,h4) { text-transform: none; letter-spacing: -.035em; text-shadow: none; transform: none; font: 400 30px/1.13 var(--serif); text-wrap: pretty; }
+.blog a { color: inherit; text-decoration: none; }
+.blog :is(a,button):focus-visible { outline: 2px solid #1f6592; outline-offset: 4px; }
+.blog button { cursor: pointer; }
+.blog .index-top { display: flex; flex-wrap: wrap; gap: 22px; align-items: baseline; justify-content: space-between; }
+.blog h1 { font-size: clamp(54px,5.6vw,76px); line-height: 1.04; letter-spacing: -.055em; }
+.blog [hidden] { display: none !important; }
+.blog .filters, .blog .meta, .blog .read { display: flex; align-items: center; }
+.blog .filters { flex-wrap: wrap; gap: 0 clamp(14px,2.5vw,30px); font: 500 14px/1 var(--sans); }
+.blog .filters button { white-space: nowrap; color: var(--muted); position: relative; min-height: 36px; }
+.blog .filters button:is([aria-pressed=true],:hover) { color: var(--ink); }
+.blog .meta { flex-wrap: wrap; gap: 4px 12px; font: 450 13px/1.4 var(--sans); color: var(--muted); }
+.blog .meta > * + *::before { content: '·'; color: var(--muted); margin-right: 12px; }
+.blog .topic { color: var(--accent); font-weight: 600; }
+.blog .art { width: 100%; }
+.blog .art svg { width: 100%; display: block; overflow: visible; }
+.blog .filters button[aria-pressed=true] { font-weight: 650; }
+.blog .filters button[aria-pressed=true]::after {
+  content: ''; position: absolute; bottom: 0; height: 5px; left: -4px; right: -4px;
+  background: #b74723; clip-path: polygon(0 40%,55% 0,100% 30%,98% 66%,66% 60%,3% 98%);
+}
+.blog .index-top { margin-bottom: 22px; }
+.blog .sketches { list-style: none; }
+.blog .sketches li { border-top: 1px solid var(--line); }
+.blog .sketches a {
+  display: grid; grid-template-columns: clamp(90px,10vw,126px) 1fr;
+  align-items: center; gap: clamp(25px,3.8vw,55px); padding: 29px 1%;
+}
+.blog .sketches li:nth-child(even) .art { transform: rotate(-4deg); }
+.blog .sketches h2 { font-size: clamp(26px,2.5vw,33px); margin: 7px 0; }
+.blog .sketches p { font-size: 15.5px; color: #3b4c61; max-width: 75ch; text-wrap: pretty; }
+.blog .sketches .feature a { grid-template-columns: 1fr 33%; padding: clamp(32px,4vw,55px) 2% clamp(36px,4vw,53px) 0; }
+.blog .sketches .feature .art { grid-column: 2; grid-row: 1; }
+.blog .sketches .feature h2 { font-size: clamp(37px,4vw,53px); line-height: 1.06; letter-spacing: -.045em; margin: 15px 0; text-wrap: balance; }
+.blog .sketches .feature p { font: 400 clamp(18px,1.55vw,21px)/1.46 var(--serif); max-width: 51ch; }
+.blog .sketches .read { font-size: 15px; font-weight: 600; gap: 9px; margin-top: 23px; width: fit-content; position: relative; isolation: isolate; }
+.blog .sketches .read::before { content: ''; position: absolute; z-index: -1; inset: 35% -6px 0 -3px; transform: rotate(-2deg); background: #f2ca6182; clip-path: polygon(3% 0,97% 6%,100% 71%,31% 86%,0 100%); }
+.blog .sketches a:hover h2 { text-decoration: underline; text-decoration-color: #b74723; text-decoration-thickness: 1.4px; text-underline-offset: 4px; }
+.blog .sketches a:hover .read svg { transform: translateX(4px); }
+
+@media (max-width: 740px) {
+  .blog .index-top { display: block; margin-bottom: 12px; }
+  .blog .filters { gap: 0 20px; margin-top: 16px; }
+}
+@media (max-width: 590px) {
+  .blog { margin-top: -14px; }
+  .blog .filters { font-size: 13px; gap: 1px 16px; }
+  .blog .sketches a, .blog .sketches .feature a { display: block; padding: 23px 0 25px; }
+  .blog .sketches .art { width: 69px; float: right; margin: 0 0 7px 9px; }
+  .blog .sketches .feature .art { width: 25%; margin-top: 16px; }
+  .blog .sketches h2 { font-size: 24px; margin: 11px 0 8px; }
+  .blog .sketches .feature h2 { font-size: clamp(29px,7.4vw,39px); text-wrap: pretty; }
+  .blog .sketches .feature p { font-size: 18px; }
+  .blog .sketches .read { margin-top: 17px; }
+  .blog .meta { font-size: 12px; gap: 5px 7px; }
+  .blog .meta > * + *::before { margin-right: 7px; }
+}
+@media (max-width: 410px) {
+  .blog .filters { font-size: 12px; gap: 0 7px; justify-content: space-between; width: 100%; }
+  .blog .sketches .meta > span:last-child { display: none; }
+}

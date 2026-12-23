@@ -1,79 +1,54 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogSketch from '../../components/BlogSketch.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import Icon from '../../components/archive/Icon.astro';
+import '../../styles/blog.css';
 
-const posts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
+const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
 posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const topics = [...new Set(posts.map(post => post.data.topic))].sort();
 ---
 
-<BaseLayout title="Blog">
-  <div class="blog-index">
-    <h1>Blog</h1>
-    <ul class="post-list">
-      {posts.map((post) => {
-        const formattedDate = post.data.date.toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        }).replace(',', '');
-        return (
-          <li class="post-item">
-            <time
-              datetime={post.data.date.toISOString()}
-              class="post-date"
-            >
-              {formattedDate}
-            </time>
-            <a
-              href={`/blog/${post.id}/`}
-              class="post-link"
-            >
-              {post.data.title}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+<BaseLayout wide title="Blog · Eric W. Tramel" description="Eric W. Tramel’s notes on AI, programming, imaging, and experiments with hardware.">
+  <div class="blog">
+    <header class="index-top">
+      <h1>Blog</h1>
+      <div hidden class="filters" role="group" aria-label="Filter posts by topic">
+        {['', ...topics].map(topic => (
+          <button type="button" data-topic={topic} aria-pressed={!topic}>{topic || 'All'}</button>
+        ))}
+      </div>
+    </header>
+    <ol class="sketches">
+      {posts.map((post, index) => (
+        <li data-subject={post.data.topic} class:list={{ feature: index === 0 }}>
+          <a href={`/blog/${post.id}/`}>
+            <div class="art"><BlogSketch name={post.data.sketch} /></div>
+            <div>
+              <PostMeta post={post} />
+              <h2>{post.data.title}</h2>
+              <p>{post.data.summary ?? post.data.description}</p>
+              {index === 0 && <span class="read">Read the post <Icon name="right" size={19} /></span>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </BaseLayout>
 
-<style>
-  .blog-index {
-    max-width: 810px;
-    margin: 0 auto;
+<script>
+  const filters = document.querySelector<HTMLElement>('.blog .filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const posts = document.querySelectorAll<HTMLElement>('.sketches [data-subject]');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const topic = button.dataset.topic;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      for (const post of posts) post.hidden = !!topic && topic !== post.dataset.subject;
+    });
   }
-
-  .post-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .post-item {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .post-date {
-    font-size: 14px;
-    color: #4c566a;
-    flex-shrink: 0;
-    white-space: nowrap;
-    width: 7.5rem;
-    min-width: 7.5rem;
-    font-weight: 300;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .post-link {
-    color: #1a365d;
-    font-weight: 500;
-    text-decoration: underline;
-  }
-
-  .post-link:hover {
-    color: #2c5282;
-  }
-</style>
+  filters.hidden = false;
+</script>

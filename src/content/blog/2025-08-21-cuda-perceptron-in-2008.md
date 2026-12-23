@@ -1,12 +1,13 @@
 ---
 title: CUDA Perceptron in 2008
 date: 2025-08-21
+topic: Hardware
+summary: I dug up my first GPU experiments and ran the same neural network on a modern laptop.
+sketch: network
 tags: [cuda, gpu, neural-networks]
 author: erictramel
 description: After I finished by B.S. in Computer Engineering, my thought was to take a quick two year extension into a Masters degree, just for pure marketability
 ---
-
-# CUDA Perceptron in 2008
 
 After I finished by B.S. in Computer Engineering, my thought was to take a quick two year extension into a Masters degree, just for pure marketability before getting into the job market. I hadn’t yet gotten the itch for research, and I wasn’t keenly invested into the state of machine learning at the time. However, I had previously run projects for both image classification using neural-networks, and as a side-project, a friend and I attempted to train an NN for stock prediction – a hopeless task, but at least one which was pretty educational.
 

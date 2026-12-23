@@ -1,6 +1,9 @@
 ---
 title: "Searchable Agent Memory in a Single File"
 date: 2026-02-07
+topic: Agents
+summary: A single Python file gives a coding agent a way to search its own conversation history.
+sketch: files
 tags:
   - mcp
   - bm25

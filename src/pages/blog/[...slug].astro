@@ -1,36 +1,26 @@
 ---
-import { getCollection, render } from "astro:content";
-import BlogPost from "../../components/BlogPost.astro";
-import RelatedPosts from "../../components/RelatedPosts.astro";
-import readingTime from "reading-time";
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BlogPost from '../../components/BlogPost.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
-  return posts.map((post) => ({
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return posts.map(post => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, posts },
   }));
 }
 
-const { post } = Astro.props;
+interface Props {
+  post: CollectionEntry<'blog'>;
+  posts: CollectionEntry<'blog'>[];
+}
+const { post, posts } = Astro.props;
 const { Content } = await render(post);
-const stats = readingTime(post.body ?? "");
-
-const allPosts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
 ---
 
-<BlogPost
-  title={post.data.title}
-  date={post.data.date}
-  description={post.data.description}
-  tags={post.data.tags}
-  readingTime={stats.minutes}
-  slug={post.id}
->
+<BlogPost post={post}>
   <Content />
-  <RelatedPosts
-    currentSlug={post.id}
-    currentTags={post.data.tags}
-    allPosts={allPosts}
-  />
+  <RelatedPosts slot="related" currentSlug={post.id} currentTags={post.data.tags} allPosts={posts} />
 </BlogPost>

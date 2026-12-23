@@ -1,6 +1,9 @@
 ---
 title: "Slop Guard: Prose Linter for AI-Assisted Writing"
 date: 2026-02-18
+topic: Writing
+summary: I wanted to catch the habits that make AI writing sound formulaic. How far could I get with regular expressions and a stack of human essays?
+sketch: editing
 tags:
   - mcp
   - writing

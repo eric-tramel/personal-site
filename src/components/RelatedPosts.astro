@@ -1,73 +1,32 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './archive/Icon.astro';
+
 interface Props {
   currentSlug: string;
   currentTags: string[];
-  allPosts: Array<{
-    id: string;
-    data: {
-      title: string;
-      tags: string[];
-    };
-  }>;
+  allPosts: CollectionEntry<'blog'>[];
 }
 
 const { currentSlug, currentTags, allPosts } = Astro.props;
-
-const related = allPosts
-  .filter((post) => post.id !== currentSlug)
-  .map((post) => ({
-    ...post,
-    sharedTags: post.data.tags.filter((tag) => currentTags.includes(tag)).length,
+const others = allPosts.filter(post => post.id !== currentSlug);
+const related = others
+  .map(post => ({
+    post,
+    sharedTags: post.data.tags.filter(tag => currentTags.includes(tag)).length,
   }))
-  .filter((post) => post.sharedTags > 0)
+  .filter(item => item.sharedTags > 0)
   .sort((a, b) => b.sharedTags - a.sharedTags)
-  .slice(0, 3);
+  .slice(0, 3)
+  .map(item => item.post);
+const suggestions = related.length ? related : others.slice(0, 2);
 ---
 
-{related.length > 0 && (
-  <aside class="related-posts">
-    <h3>Related Posts</h3>
-    <ul>
-      {related.map((post) => (
-        <li>
-          <a href={`/blog/${post.id}/`}>
-            {post.data.title}
-          </a>
-        </li>
-      ))}
-    </ul>
+{suggestions.length > 0 && (
+  <aside class="after">
+    <h2>{related.length ? 'Related posts' : 'More from the blog'}</h2>
+    {suggestions.map(post => (
+      <a href={`/blog/${post.id}/`}>{post.data.title}<Icon name="right" size={18} /></a>
+    ))}
   </aside>
 )}
-
-<style>
-  .related-posts {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid #c4bfb5;
-  }
-
-  .related-posts h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .related-posts ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .related-posts li {
-    margin-bottom: 0.5rem;
-  }
-
-  .related-posts a {
-    color: #1a365d;
-    font-weight: 500;
-    text-decoration: underline;
-  }
-
-  .related-posts a:hover {
-    color: #2c5282;
-  }
-</style>
